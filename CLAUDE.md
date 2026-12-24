@@ -27,7 +27,7 @@ macOS (Darwin) 用の個人 dotfiles リポジトリ。各ツールの設定フ�
 ### Shell Environment
 - Homebrew 経由: zsh-completions, zsh-autosuggestions, zsh-syntax-highlighting, zsh-git-prompt
 - ツールチェーン: Rust (cargo), uv/uvx (Python), pnpm (Node.js), mise (fzf 管理)
-- zoxide (`cd` にエイリアス), fzf (プレビュー付き), zellij (自動起動)
+- zoxide (`cd` にエイリアス), fzf (プレビュー付き), zellij (手動起動。引数なしの `zellij` は最後に作成したセッションを開く関数)
 - エイリアス: `m` = `mise run`, `l` = `ls -a`, `ll` = `ls -al`
 
 ### Ghostty

@@ -53,7 +53,16 @@ esac
 # Added by Antigravity
 export PATH="/Users/takeshitadaichi/.antigravity/antigravity/bin:$PATH"
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-eval "$(zellij setup --generate-auto-start zsh)"
+# 引数なしの zellij は一覧の最後（最後に作成した）セッションを開く。なければ新規作成
+# 新しく始めるときは zellij -s <名前>
+zellij() {
+  local last
+  if [[ $# -eq 0 && -z "$ZELLIJ" ]]; then
+    last="$(command zellij list-sessions --short 2>/dev/null | tail -n 1)"
+    [[ -n "$last" ]] && set -- attach "$last"
+  fi
+  command zellij "$@"
+}
 eval "$(zoxide init zsh --cmd cd)"
 export FZF_DEFAULT_OPTS="--style full --preview 'fzf-preview.sh {}' --bind 'focus:transform-header:file --brief {}'"
 source <(fzf --zsh)
