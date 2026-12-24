@@ -22,6 +22,8 @@ alias python='python3'
 alias l='ls -a'
 alias ll='ls -al'
 alias m='mise run'
+alias pn='pnpm'
+alias pnx='pnpm dlx'
 
 git_prompt() {
   if [ "$(git rev-parse --is-inside-work-tree 2> /dev/null)" = true ]; then
@@ -43,8 +45,8 @@ eval "$(uvx --generate-shell-completion zsh)"
 # pnpm
 export PNPM_HOME="/Users/takeshitadaichi/Library/pnpm"
 case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
 
@@ -58,3 +60,10 @@ source <(fzf --zsh)
 
 # enable comment n command line
 setopt interactivecomments
+
+# bun completions
+[ -s "/Users/takeshitadaichi/.bun/_bun" ] && source "/Users/takeshitadaichi/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
