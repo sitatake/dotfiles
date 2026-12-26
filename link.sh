@@ -6,6 +6,7 @@ files_and_paths=(
   "ghostty/config:~/.config/ghostty/config"
   "zellij/config.kdl:~/.config/zellij/config.kdl"
   "mise/config.toml:~/.config/mise/config.toml"
+  "claude/statusline-command.sh:~/.claude/statusline-command.sh"
 )
 
 # シンボリックリンクを作成する関数

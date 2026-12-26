@@ -13,6 +13,7 @@ macOS (Darwin) 用の個人 dotfiles リポジトリ。各ツールの設定フ�
 - `ghostty/` — Ghostty ターミナル設定
 - `zellij/` — Zellij ターミナルマルチプレクサ設定
 - `mise/` — mise (ツールバージョンマネージャ) 設定
+- `claude/` — Claude Code のステータスラインスクリプト。公開リポジトリなので、非公開プロジェクトの情報を含む `~/.claude/settings.json` は追加しない
 
 ## Key Architecture Decisions
 

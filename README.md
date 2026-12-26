@@ -11,6 +11,7 @@ macOS 用の個人 dotfiles。
 | `ghostty/` | Ghostty | ターミナル設定、Cmd→Ctrl リマップ |
 | `zellij/` | Zellij | マルチプレクサ、カスタムキーバインド |
 | `mise/` | mise | ツールバージョン管理 |
+| `claude/` | Claude Code | ステータスライン |
 
 ## セットアップ
 
@@ -19,6 +20,18 @@ bash ~/dotfiles/link.sh
 ```
 
 各設定ファイルのシンボリックリンクを `~/.config/` 以下に作成する。既存ファイルは `.bak` にバックアップされる。
+
+### Claude Code のステータスライン
+
+`~/.claude/settings.json` はリポジトリに含めていないため、新しいマシンでは次の設定を手動で追加する（`jq` が必要）。
+
+```json
+"statusLine": {
+  "type": "command",
+  "command": "bash ~/.claude/statusline-command.sh",
+  "padding": 0
+}
+```
 
 ## 主な依存ツール
 
