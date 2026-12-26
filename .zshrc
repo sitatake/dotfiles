@@ -12,6 +12,9 @@ path=(
   /usr/local/sbin(N-/)
   /Library/Apple/usr/bin
 )
+if [[ "$OSTYPE" == linux* && -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
+  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+fi
 if type brew &>/dev/null; then
   FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
   source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
@@ -36,14 +39,18 @@ git_prompt() {
 precmd() {
   git_prompt
 }
-source $HOME/.cargo/env
+[[ -r "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
 
-. "$HOME/.local/bin/env"
-eval "$(uv generate-shell-completion zsh)"
-eval "$(uvx --generate-shell-completion zsh)"
+[[ -r "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"
+(( $+commands[uv] )) && eval "$(uv generate-shell-completion zsh)"
+(( $+commands[uvx] )) && eval "$(uvx --generate-shell-completion zsh)"
 
 # pnpm
-export PNPM_HOME="/Users/takeshitadaichi/Library/pnpm"
+if [[ "$OSTYPE" == darwin* ]]; then
+  export PNPM_HOME="$HOME/Library/pnpm"
+else
+  export PNPM_HOME="$HOME/.local/share/pnpm"
+fi
 case ":$PATH:" in
   *":$PNPM_HOME/bin:"*) ;;
   *) export PATH="$PNPM_HOME/bin:$PNPM_HOME:$PATH" ;;
@@ -51,8 +58,8 @@ esac
 # pnpm end
 
 # Added by Antigravity
-export PATH="/Users/takeshitadaichi/.antigravity/antigravity/bin:$PATH"
-source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+[[ -d "$HOME/.antigravity/antigravity/bin" ]] && export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
+source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 # 引数なしの zellij は最後に使ったセッションを開く
 # 記録がない・消えている場合は最後に作成したもの、1つもなければ新規作成
 # 新しく始めるときは zellij -s <名前>
@@ -88,8 +95,22 @@ source <(fzf --zsh)
 setopt interactivecomments
 
 # bun completions
-[ -s "/Users/takeshitadaichi/.bun/_bun" ] && source "/Users/takeshitadaichi/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
+
+# Linux 固有の設定
+if [[ "$OSTYPE" == linux* ]]; then
+  HISTFILE=~/.zsh_history
+  HISTSIZE=100000
+  SAVEHIST=100000
+  setopt APPEND_HISTORY
+  setopt INC_APPEND_HISTORY
+  setopt SHARE_HISTORY
+
+  export PATH="$HOME/.local/bin:$PATH"
+  # mise で入れた node などに PATH を通す
+  (( $+commands[mise] )) && eval "$(mise activate zsh)"
+fi

@@ -110,6 +110,15 @@ SEVEN_DAY_PCT=0
 FIVE_HOUR_RESET=""
 SEVEN_DAY_RESET=""
 
+# UNIXエポック秒を JST で整形する関数（GNU date と macOS の BSD date で書式が異なる）
+format_epoch() {
+  if [ "$(uname)" = "Darwin" ]; then
+    TZ="Asia/Tokyo" date -r "$1" "$2" 2>/dev/null
+  else
+    TZ="Asia/Tokyo" date -d "@$1" "$2" 2>/dev/null
+  fi
+}
+
 # resets_at (UNIXエポック秒) を JST のローカル時刻に変換して表示用文字列を作る関数
 # ・分単位まで正確に表示する（従来は時単位に切り捨てていたため最大59分のズレが出ていた）
 # ・当日中なら "H:MM"、日付が変わる場合は "M/D H:MM" 形式（時は0埋めなし、分は2桁固定）
@@ -119,12 +128,12 @@ format_reset_time() {
   # 現在時刻とリセット時刻を同じ基準（JSTの日付）で比較する
   local today_ymd reset_ymd
   today_ymd=$(TZ="Asia/Tokyo" date "+%Y-%m-%d" 2>/dev/null)
-  reset_ymd=$(TZ="Asia/Tokyo" date -r "$epoch" "+%Y-%m-%d" 2>/dev/null)
+  reset_ymd=$(format_epoch "$epoch" "+%Y-%m-%d")
   [ -z "$reset_ymd" ] && return
   if [ "$reset_ymd" = "$today_ymd" ]; then
-    TZ="Asia/Tokyo" date -r "$epoch" "+%-H:%M" 2>/dev/null
+    format_epoch "$epoch" "+%-H:%M"
   else
-    TZ="Asia/Tokyo" date -r "$epoch" "+%-m/%-d %-H:%M" 2>/dev/null
+    format_epoch "$epoch" "+%-m/%-d %-H:%M"
   fi
 }
 

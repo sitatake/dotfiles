@@ -1,6 +1,6 @@
 # dotfiles
 
-macOS 用の個人 dotfiles。
+macOS / Linux 用の個人 dotfiles。
 
 ## 含まれる設定
 

@@ -3,3 +3,4 @@ idiomatic_version_file_enable_tools = ["python"]
 
 [tools]
 fzf = "latest"
+node = { version = "24", os = ["linux"] }
